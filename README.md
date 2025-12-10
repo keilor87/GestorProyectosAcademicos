@@ -1,14 +1,14 @@
-# 🎓 Gestor de Proyectos Académicos
+# Gestor de Proyectos Académicos
 
 Sistema web desarrollado en ASP.NET Core MVC para la gestión integral de proyectos universitarios, facilitando la interacción y el seguimiento entre profesores y estudiantes.
 
-## 📖 Descripción
+## Descripción
 
 Este sistema resuelve la necesidad de centralizar la asignación y seguimiento de trabajos académicos. Permite gestionar roles diferenciados:
 * **Profesores:** Crean proyectos, asignan estudiantes, definen tareas y visualizan reportes de rendimiento mediante gráficos.
 * **Estudiantes:** Consultan sus proyectos asignados, crean subtareas, actualizan el estado de sus entregas (Pendiente/En Progreso/Completada) y monitorean su propio avance.
 
-## 🛠️ Requisitos Técnicos
+## Requisitos Técnicos
 
 Para ejecutar este proyecto necesitas:
 
@@ -18,7 +18,7 @@ Para ejecutar este proyecto necesitas:
 * **ORM:** Entity Framework Core (Code First)
 * **Frontend:** Bootstrap 5 (Diseño Responsivo) y Razor Pages.
 
-## 🚀 Instrucciones de Instalación
+## Instrucciones de Instalación
 
 Sigue estos pasos para levantar el proyecto en tu entorno local:
 
