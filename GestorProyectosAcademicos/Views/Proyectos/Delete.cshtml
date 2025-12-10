@@ -1,0 +1,36 @@
+﻿@model GestorProyectoAcademico.Models.Proyecto
+
+@{
+    ViewData["Title"] = "Eliminar Proyecto";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">🗑️ Eliminar Proyecto</h1>
+    <h3>¿Estás seguro que deseas eliminar este proyecto?</h3>
+    <div class="alert alert-warning">
+        <p><strong>Advertencia:</strong> Al eliminar el proyecto, también se borrarán todas las tareas y asignaciones asociadas.</p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Nombre del Proyecto</dt>
+                <dd class="col-sm-9 fw-bold">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                <dt class="col-sm-3">Descripción</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                <dt class="col-sm-3">Fechas</dt>
+                <dd class="col-sm-9">
+                    Del @Html.DisplayFor(model => model.FechaInicio) al @Html.DisplayFor(model => model.FechaFin)
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">❌ Sí, Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

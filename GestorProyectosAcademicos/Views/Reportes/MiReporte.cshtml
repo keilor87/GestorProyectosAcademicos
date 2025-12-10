@@ -1,0 +1,50 @@
+﻿@model IEnumerable<GestorProyectoAcademico.ViewModels.ReportePersonalVM>
+@{
+    ViewData["Title"] = "Mi Reporte Personal";
+}
+
+<h2 class="mb-4">🚀 Mi Avance Personal</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No tienes proyectos asignados aún.</div>
+}
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-lg-6 mb-4">
+            <div class="card border-info shadow">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">@item.NombreProyecto</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Mi Progreso:</h6>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                             role="progressbar" style="width: @item.MiAvance.ToString("0")%">
+                            @item.MiAvance.ToString("0")%
+                        </div>
+                    </div>
+                    <p>Has completado <strong>@item.MisTareasCompletadas</strong> de <strong>@item.MisTareasTotales</strong> tareas.</p>
+
+                    @if (item.ListaTareasPendientes.Any())
+                    {
+                        <hr />
+                        <h6 class="text-danger">⚠️ Tareas Pendientes:</h6>
+                        <ul class="list-group list-group-flush">
+                            @foreach (var tarea in item.ListaTareasPendientes)
+                            {
+                                <li class="list-group-item text-muted">@tarea</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success mt-3">¡Felicidades! Estás al día.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

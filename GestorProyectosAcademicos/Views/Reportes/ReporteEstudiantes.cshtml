@@ -1,0 +1,51 @@
+﻿@model IEnumerable<GestorProyectoAcademico.ViewModels.ReporteEstudiantesVM>
+@{
+    ViewData["Title"] = "Rendimiento Estudiantes";
+}
+
+<h2 class="mb-4">🎓 Desempeño por Estudiante</h2>
+
+@foreach (var proyecto in Model)
+{
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Proyecto: @proyecto.NombreProyecto</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th class="text-center">Tareas Asignadas</th>
+                        <th class="text-center">Completadas</th>
+                        <th class="text-center">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var est in proyecto.Estudiantes)
+                    {
+                        <tr>
+                            <td>@est.NombreEstudiante</td>
+                            <td class="text-center">@est.TareasAsignadas</td>
+                            <td class="text-center">@est.TareasCompletadas</td>
+                            <td class="text-center">
+                                @if (est.TareasAsignadas > 0 && est.TareasCompletadas == est.TareasAsignadas)
+                                {
+                                    <span class="badge bg-success">Excelente</span>
+                                }
+                                else if (est.TareasCompletadas > 0)
+                                {
+                                    <span class="badge bg-warning text-dark">En Proceso</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Sin Avance</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

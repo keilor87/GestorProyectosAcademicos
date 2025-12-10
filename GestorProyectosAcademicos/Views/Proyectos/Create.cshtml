@@ -1,0 +1,35 @@
+﻿@model GestorProyectoAcademico.Models.Proyecto
+@{
+    ViewData["Title"] = "Nuevo Proyecto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white"><h4>Nuevo Proyecto</h4></div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input asp-for="Nombre" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Descripción</label>
+                        <textarea asp-for="Descripcion" class="form-control"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label>Inicio</label>
+                            <input asp-for="FechaInicio" type="date" class="form-control" required />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label>Fin</label>
+                            <input asp-for="FechaFin" type="date" class="form-control" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Guardar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

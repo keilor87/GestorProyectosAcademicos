@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Asignar Estudiante";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🎓 Asignar Estudiante</h4>
+                <small>Proyecto: @ViewBag.NombreProyecto</small>
+            </div>
+            <div class="card-body">
+
+                @if (ViewBag.Mensaje != null)
+                {
+                    <div class="alert alert-info">
+                        @ViewBag.Mensaje
+                    </div>
+                    <a asp-action="Index" asp-route-proyectoId="@ViewBag.ProyectoId" class="btn btn-secondary w-100">Ver Asignados</a>
+                }
+                else
+                {
+                    <form asp-action="Asignar" method="post">
+                        <input type="hidden" name="proyectoId" value="@ViewBag.ProyectoId" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Seleccione Estudiante:</label>
+                            <select name="usuarioId" class="form-select" asp-items="ViewBag.Estudiantes" required>
+                                <option value="">-- Seleccionar --</option>
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">✅ Confirmar Asignación</button>
+                            <a asp-action="Index" asp-route-proyectoId="@ViewBag.ProyectoId" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

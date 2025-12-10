@@ -1,0 +1,99 @@
+﻿@model IEnumerable<GestorProyectoAcademico.Models.Proyecto>
+
+@{
+    ViewData["Title"] = "Mis Proyectos";
+    // Determinar si el usuario logueado es Profesor
+    bool esProfesor = User.IsInRole("Profesor");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>📚 @ViewData["Title"]</h3>
+        @if (esProfesor)
+        {
+            <a asp-action="Create" class="btn btn-success">
+                + Crear Nuevo Proyecto
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            @if (esProfesor)
+            {
+                <p>Aún no has creado ningún proyecto.</p>
+            }
+            else
+            {
+                <p>Aún no tienes proyectos asignados.</p>
+            }
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped shadow-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre del Proyecto</th>
+                    <th>Fechas</th>
+                    <th>Tareas (Pendientes)</th>
+                    <th>Rol</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // Contar tareas pendientes
+                    int tareasPendientes = item.Tareas?.Count(t => t.Estado != GestorProyectoAcademico.Models.EstadoTarea.Completada) ?? 0;
+
+                    <tr>
+                        <td>
+                            <span class="fw-bold">@item.Nombre</span><br />
+                            <small class="text-muted">@item.Descripcion</small>
+                        </td>
+                        <td>
+                            @item.FechaInicio.ToShortDateString() -
+                            @item.FechaFin.ToShortDateString()
+                        </td>
+                        <td>
+                            <span class="badge @(tareasPendientes > 0 ? "bg-warning text-dark" : "bg-success")">
+                                @tareasPendientes pendientes
+                            </span>
+                        </td>
+                        <td>
+                            @if (esProfesor)
+                            {
+                                <span class="badge bg-primary">Profesor</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Estudiante</span>
+                            }
+                        </td>
+                        <td class="d-flex justify-content-center gap-2">
+                            <a asp-controller="Tareas" asp-action="Index" asp-route-proyectoId="@item.Id" class="btn btn-secondary btn-sm">
+                                📝 Tareas
+                            </a>
+
+                            @if (esProfesor)
+                            {
+                                <a asp-controller="Estudiantes" asp-action="Index" asp-route-proyectoId="@item.Id" class="btn btn-info btn-sm text-white">
+                                    👥 Estudiantes
+                                </a>
+
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">
+                                    ⚙️ Editar
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                    ❌ Eliminar
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

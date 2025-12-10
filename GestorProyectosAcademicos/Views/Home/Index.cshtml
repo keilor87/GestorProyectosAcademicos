@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    string rol = ViewBag.Rol; // Recuperamos el rol del controlador
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">¡Hola, @ViewBag.Nombre!</h1>
+    <p class="lead">Bienvenido a tu Gestor de Proyectos Académicos</p>
+    <hr />
+
+    <div class="row justify-content-center mt-4">
+        @if (rol == "Profesor")
+        {
+            <div class="col-md-4">
+                <div class="card border-primary mb-3">
+                    <div class="card-header bg-primary text-white">Panel de Profesor</div>
+                    <div class="card-body">
+                        <h5 class="card-title">Gestionar Proyectos</h5>
+                        <p class="card-text">Crea nuevos proyectos y asigna tareas a tus estudiantes.</p>
+                        <a href="@Url.Action("Index", "Proyectos")" class="btn btn-primary">Ir a Proyectos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-info mb-3">
+                    <div class="card-header bg-info text-white">Reportes</div>
+                    <div class="card-body">
+                        <h5 class="card-title">Ver Avances</h5>
+                        <p class="card-text">Consulta el estado de las tareas de tus alumnos.</p>
+                        <a asp-controller="Reportes" asp-action="ReporteProyectos" class="btn btn-light fw-bold w-100">
+                            📊 Ver Mis Reportes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (rol == "Estudiante")
+        {
+            <div class="col-md-4">
+                <div class="card border-success mb-3">
+                    <div class="card-header bg-success text-white">Panel de Estudiante</div>
+                    <div class="card-body">
+                        <h5 class="card-title">Mis Proyectos</h5>
+                        <p class="card-text">Consulta tus tareas pendientes y actualiza tu avance.</p>
+                        <a href="@Url.Action("Index", "Proyectos")" class="btn btn-success">Ver Mis Tareas</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

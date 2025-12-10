@@ -1,0 +1,59 @@
+﻿@model IEnumerable<GestorProyectoAcademico.Models.UsuarioProyecto>
+@{
+    ViewData["Title"] = "Estudiantes Asignados";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">👥 Estudiantes Asignados a: @ViewBag.NombreProyecto</h4>
+            <div>
+                <a asp-action="Asignar" asp-route-proyectoId="@ViewBag.ProyectoId" class="btn btn-light btn-sm">
+                    + Asignar Estudiante
+                </a>
+                <a asp-controller="Proyectos" asp-action="Index" class="btn btn-outline-light btn-sm ms-2">
+                    Volver a Proyectos
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning text-center">
+                    <h5>No hay estudiantes asignados a este proyecto.</h5>
+                </div>
+            }
+            else
+            {
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo Electrónico</th>
+                            <th>Fecha de Asignación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Usuario.Nombre</td>
+                                <td>@item.Usuario.Correo</td>
+                                <td>@item.FechaAsignacion.ToShortDateString()</td>
+                                <td>
+                                    <form asp-action="Eliminar" method="post" onsubmit="return confirm('¿Confirma eliminar a @item.Usuario.Nombre del proyecto?');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            🗑️ Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

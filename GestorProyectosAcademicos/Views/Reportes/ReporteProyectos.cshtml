@@ -1,0 +1,30 @@
+﻿@model IEnumerable<GestorProyectoAcademico.ViewModels.ReporteProyectoVM>
+@{
+    ViewData["Title"] = "Avance de Proyectos";
+}
+
+<h2 class="mb-4">📊 Estado General de mis Proyectos</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@item.NombreProyecto</h5>
+                    <p class="card-text text-muted">
+                        Tareas: @item.TareasCompletadas de @item.TotalTareas completadas
+                    </p>
+
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar"
+                             style="width: @item.PorcentajeAvance.ToString("0")%;"
+                             aria-valuenow="@item.PorcentajeAvance" aria-valuemin="0" aria-valuemax="100">
+                            @item.PorcentajeAvance.ToString("0")%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
